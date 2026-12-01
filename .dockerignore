@@ -1,0 +1,10 @@
+# Keep the build context to what the Dockerfile needs.
+.git
+.github
+.idea
+target
+*.iml
+src/test/postman/reports
+__pycache__
+*.csv
+emissions*
