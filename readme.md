@@ -32,6 +32,14 @@ docker run -p 9966:9966 springcommunity/spring-petclinic-rest
 
 You can then access petclinic here: [http://localhost:9966/petclinic/](http://localhost:9966/petclinic/)
 
+### Build the image from source
+The `Dockerfile` builds the app with Maven (JDK 21) and runs it on a JRE, with the in-memory H2 database by default:
+```sh
+docker build -t petclinic-rest:local .
+docker run -d --name petclinic -p 9966:9966 --cpus 2 --memory 1g petclinic-rest:local
+```
+Pinning CPUs and memory keeps energy measurements comparable between runs. Set `SPRING_PROFILES_ACTIVE=postgres,spring-data-jpa` (and the datasource URL) to use PostgreSQL instead.
+
 There is an actuator health check route as well:
 * [http://localhost:9966/petclinic/actuator/health](http://localhost:9966/petclinic/actuator/health)
 
